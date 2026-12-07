@@ -6,6 +6,8 @@ section to its version and date. Each entry is one short line in plain words (wh
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-07
+
 ### Changed
 
 - Live tiles show a frame while the pointer is over them, as in Archive.
