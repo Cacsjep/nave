@@ -106,8 +106,9 @@ const shots = [
 				if (!r?.assets?.length) return;
 				for (const row of box.querySelectorAll<HTMLElement>('[data-arch]')) {
 					const arch = row.dataset.arch!;
-					const signed = r.assets.find((a: any) => new RegExp(`_${arch}_signed\\.eap$`, 'i').test(a.name));
-					const asset = signed ?? r.assets.find((a: any) => new RegExp(`_${arch}\\.eap$`, 'i').test(a.name));
+					// signed_<name> (uploaded after the release) wins; the unsigned build is the fallback.
+					const signed = r.assets.find((a: any) => new RegExp(`^signed_.*_${arch}\\.eap$`, 'i').test(a.name));
+					const asset = signed ?? r.assets.find((a: any) => new RegExp(`^(?!signed_).*_${arch}\\.eap$`, 'i').test(a.name));
 					if (!asset) continue;
 					row.querySelector<HTMLAnchorElement>('[data-link]')!.href = asset.browser_download_url;
 					row.querySelector('[data-label]')!.textContent = '.eap';

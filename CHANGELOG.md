@@ -6,6 +6,12 @@ section to its version and date. Each entry is one short line in plain words (wh
 
 ## [Unreleased]
 
+### Changed
+
+- Live tiles show a frame while the pointer is over them, as in Archive.
+- New vendor: contact@acs-dev.org, with its own vendor ID.
+- The website offers the signed build of a release when there is one, the unsigned one otherwise.
+
 ## [0.1.3] - 2026-11-30
 
 ### Fixed

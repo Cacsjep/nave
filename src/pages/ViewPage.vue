@@ -393,7 +393,7 @@ function cancelMark() {
         :aspect="t.channel.aspect"
         :selectable="mode === 'archive' && marking"
         :selected="selected.includes(t.channel.id)"
-        :highlighted="mode === 'archive' && hover === t.channel.id"
+        :highlighted="hover === t.channel.id"
         :real="!fake"
         :stream="stream(t)"
         :controls="controlsFor(t)"

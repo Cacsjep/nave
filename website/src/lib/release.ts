@@ -8,16 +8,17 @@ export const releasePage = `${repoUrl}/releases/latest`;
 export type Asset = { name: string; size?: number; browser_download_url: string };
 export type Release = { version: string; date: string; url: string; assets: Asset[] };
 
-// The packages of a release, one per processor. A signed build (name ending in _signed.eap) wins over an unsigned one.
+// The packages of a release, one per processor. A signed build is uploaded after the release under the same name with
+// the prefix "signed_" (signed_NAVE_v0.1.4_aarch64.eap); it wins, and the unsigned one is the fallback.
 export const targets = [
 	{ arch: 'aarch64', title: 'ARTPEC-8, ARTPEC-9, CV25', note: 'Most current Axis cameras' },
 	{ arch: 'armv7hf', title: 'ARTPEC-7', note: 'Older Axis cameras' },
 ] as const;
 
 export function assetFor(assets: Asset[], arch: string): (Asset & { signed: boolean }) | undefined {
-	const signed = assets.find((a) => new RegExp(`_${arch}_signed\.eap$`, 'i').test(a.name));
+	const signed = assets.find((a) => new RegExp(`^signed_.*_${arch}\.eap$`, 'i').test(a.name));
 	if (signed) return { ...signed, signed: true };
-	const plain = assets.find((a) => new RegExp(`_${arch}\.eap$`, 'i').test(a.name));
+	const plain = assets.find((a) => new RegExp(`^(?!signed_).*_${arch}\.eap$`, 'i').test(a.name));
 	return plain && { ...plain, signed: false };
 }
 

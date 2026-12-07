@@ -29,7 +29,7 @@ buttons.
 | Rules | Read from and written to the camera (action rules with a recording action); nothing stored by the app. Triggers come from `GetEventInstances`, stateless events included; a rule keeps its own message filter while its trigger is unchanged. |
 | Clock drift | `time.cgi` every 10 s while a UI polls `api/op/clocks`; warning above 2 s; recording times are moved by the offset. |
 | Name | NAVE (Nano Axis VMS Edge), app id `nave`. Not "Axis" in the name itself (trademark). The rename from `cameravms` makes it a new app on a camera: the old one and its data stay until removed. |
-| Vendor | `acap@acs-dev.org`, vendorId `7f44c68691` (as Scene Telemetry). |
+| Vendor | `contact@acs-dev.org`, vendorId `926cbaa903` (since 0.1.4; before: `acap@acs-dev.org`, `7f44c68691`). |
 
 ## UI shape (from the spec, still binding)
 
@@ -208,8 +208,10 @@ streams" and "Codec not supported" as pane states; mDNS search is built but unpr
   shows it at `http://localhost:4321/nave/`. Published by `.github/workflows/pages.yml` to
   https://cacsjep.github.io/nave/ on pushes to `website/` or `CHANGELOG.md` and after a release build.
 - Downloads: the latest GitHub release is read at build time and again in the browser (`src/lib/release.ts`).
-  One row per architecture, matched by file name `NAVE_<tag>_<arch>.eap`; a signed build named
-  `NAVE_<tag>_<arch>_signed.eap` wins and gets a "Signed" badge (signed releases are planned).
+  One row per architecture, matched by file name `NAVE_<tag>_<arch>.eap`. The signed build is uploaded to the
+  release by hand afterwards under the same name with the prefix `signed_` (`signed_NAVE_<tag>_<arch>.eap`):
+  it wins and gets a "Signed" badge; without it the unsigned file is offered. The browser re-reads the release,
+  so an upload shows without a rebuild.
 - Screenshots in `website/public/screens/` are taken from the fake data (never from real cameras: they show
   people and homes). Retake them with headless Edge against `npm run dev` when the UI changes.
 - `CHANGELOG.md` (Keep a Changelog) is the one text for the site's changelog page and the release notes:

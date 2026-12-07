@@ -9,9 +9,9 @@
     "setup": {
       "appName": "nave",
       "friendlyName": "NAVE",
-      "vendor": "acap@acs-dev.org",
-      "vendorId": "7f44c68691",
-      "version": "0.1.3",
+      "vendor": "contact@acs-dev.org",
+      "vendorId": "926cbaa903",
+      "version": "0.1.4",
       "runMode": "respawn",
       "compatibleOsVersions": [{ "min": "12.0", "max": "99" }]
     },
